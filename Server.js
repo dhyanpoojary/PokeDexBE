@@ -14,7 +14,7 @@ let cookieParser = require("cookie-parser");
 let app = express();
 app.use(
   cors({
-    origin: ["http://localhost:5173", "http://localhost:5174"],
+    origin:"https://pokedex-fe.web.app",
     credentials: true,
   })
 );
@@ -24,7 +24,7 @@ app.use(cookieParser());
 let httpServer = http.createServer(app);
 let io = new Server(httpServer, {
   cors: {
-    origin: ["http://localhost:5173", "http://localhost:5174"],
+    origin: "https://pokedex-fe.web.app",
     credentials: true,
   },
 });
