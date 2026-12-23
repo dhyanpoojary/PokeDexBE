@@ -10,6 +10,7 @@ let http = require("http");
 let { Server } = require("socket.io");
 let bcrypt = require("bcrypt");
 let cookieParser = require("cookie-parser");
+console.log("JWT_SECRET loaded?", Boolean(SECRET));
 
 let app = express();
 app.use(
