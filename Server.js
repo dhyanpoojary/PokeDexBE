@@ -69,9 +69,10 @@ app.post("/login", (req, res) => {
       });
       res.send("Login successful");
     })
-    .catch(() => {
-      res.status(500).send("Internal Server Error");
-    });
+    .catch((err) => {
+  console.error("Login error:", err);
+  res.status(500).send(err.message);
+})
 });
 
 app.post("/logout", (req, res) => {
