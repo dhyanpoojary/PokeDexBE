@@ -1,5 +1,4 @@
 require("dotenv").config();
-console.log("All JWT-like keys:", Object.keys(process.env).filter(k => k.toUpperCase().includes("JWT") || k.toUpperCase().includes("SECRET")));
 
 let SECRET = process.env.JWT_SECRET;
 let { ObjectId } = require("mongodb");
@@ -11,7 +10,7 @@ let http = require("http");
 let { Server } = require("socket.io");
 let bcrypt = require("bcrypt");
 let cookieParser = require("cookie-parser");
-console.log("JWT_SECRET loaded?", Boolean(SECRET));
+
 
 let app = express();
 app.use(
