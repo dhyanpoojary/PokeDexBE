@@ -14,7 +14,7 @@ let cookieParser = require("cookie-parser");
 let app = express();
 app.use(
   cors({
-    origin:"https://pokedex-fe.web.app",
+    origin: "https://pokedex-fe.web.app",
     credentials: true,
   })
 );
@@ -63,7 +63,8 @@ app.post("/login", (req, res) => {
 
       res.cookie("token", token, {
         httpOnly: true,
-        sameSite: "lax",
+        sameSite: "none",
+        secure: true,
         path: "/",
       });
       res.send("Login successful");
@@ -76,7 +77,8 @@ app.post("/login", (req, res) => {
 app.post("/logout", (req, res) => {
   res.clearCookie("token", {
     httpOnly: true,
-    sameSite: "lax",
+    sameSite: "none",
+    secure: true,
     path: "/",
   });
   res.send("Logged out");
@@ -165,4 +167,5 @@ io.on("connection", (socket) => {
   });
 });
 
-httpServer.listen(3000, () => console.log("Server is alive at 3000"));
+const PORT = process.env.PORT || 3000;
+httpServer.listen(PORT, () => console.log(`Server is alive at ${PORT}`));
