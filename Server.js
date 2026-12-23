@@ -1,4 +1,5 @@
 require("dotenv").config();
+console.log("All JWT-like keys:", Object.keys(process.env).filter(k => k.toUpperCase().includes("JWT") || k.toUpperCase().includes("SECRET")));
 
 let SECRET = process.env.JWT_SECRET;
 let { ObjectId } = require("mongodb");
